@@ -1,0 +1,27 @@
+# SIGAP - konfigurasi Apache sederhana
+# Seluruh tampilan dan pengendali halaman berada di akar folder.
+
+DirectoryIndex index.php
+
+# XHTML tetap dikirim sebagai HTML agar mudah dibuka di semua peramban,
+# walaupun seluruh dokumen ditulis dengan aturan XHTML 1.0.
+AddType text/html .xhtml
+
+# Berkas XHTML adalah templat PHP. Jika alamatnya dibuka langsung, jalankan
+# pengendali halaman dengan nama yang sama agar kode PHP tidak tampil mentah.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Halaman utama memakai pengendali index.php.
+  RewriteRule ^index\.xhtml$ index.php [L]
+
+  # Setiap tampilan lain dijalankan oleh pengendali dengan nama yang sama.
+  RewriteRule ^([A-Za-z0-9_-]+)\.xhtml$ $1.php [L]
+</IfModule>
+
+<IfModule mod_headers.c>
+  Header set X-Content-Type-Options "nosniff"
+</IfModule>
+
+# Jangan tampilkan daftar berkas bila tidak ada indeks.
+Options -Indexes
