@@ -1,6 +1,7 @@
 <?php
 
 
+// 1. Bootstrap & Autentikasi
 require_once __DIR__ . "/auth.php";
 
 wajib_peran(array("teknisi", "pelapor"));
@@ -8,6 +9,7 @@ wajib_peran(array("teknisi", "pelapor"));
 $kembali = halaman("laporan-baru");
 $pengguna = pengguna_aktif();
 
+// 2. Pemrosesan POST
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
     csrf_periksa($kembali);
 
@@ -19,6 +21,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $lat = post_teks("lat");
     $lng = post_teks("lng");
 
+    // 3. Validasi Input
     $fasilitas = db_one("SELECT * FROM fasilitas
                          WHERE id = " . $fasilitas_id . " AND aktif = 1 LIMIT 1");
 
@@ -47,6 +50,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         alihkan($kembali);
     }
 
+    // 4. Data Lokasi
     $lat_db = "NULL";
     $lng_db = "NULL";
 
@@ -55,6 +59,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         $lng_db = "'" . db_teks($lng) . "'";
     }
 
+    // 5. Upload Foto
     $galat_unggah = "";
     $berkas_foto = berkas_unggahan("foto");
     $foto = simpan_unggahan($berkas_foto, "laporan", $galat_unggah);
@@ -70,6 +75,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         $foto_db = "'" . db_teks($foto) . "'";
     }
 
+    // 6. Simpan Laporan
     $waktu = date("Y-m-d H:i:s");
 
     $sql = "INSERT INTO laporan
@@ -104,6 +110,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     alihkan(halaman("laporan-detail") . "?id=" . (int) $id_laporan);
 }
 
+// 7. Data Fasilitas
 $daftar_fasilitas = db_all("SELECT * FROM fasilitas WHERE aktif = 1
     ORDER BY gedung ASC, lantai ASC");
 
@@ -115,11 +122,13 @@ foreach ($daftar_fasilitas as $fasilitas) {
 
 $pilih_fasilitas = get_int("fasilitas");
 
+// 8. Konfigurasi Halaman
 $judul_halaman = "Laporan baru";
 $halaman_ini = "laporan-baru";
 $nav_aktif = "laporan-baru";
 $keterangan_halaman = "Satu tiket untuk satu gangguan. Isi gedung, lantai, dan nomor ruang agar teknisi cepat menemukan.";
 
+// 9. Render Halaman
 require __DIR__ . "/head.php";
 require __DIR__ . "/laporan-baru.xhtml";
 require __DIR__ . "/foot.php";
