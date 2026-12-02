@@ -1,9 +1,11 @@
 <?php
 
 
+// 1. Bootstrap
 require_once __DIR__ . "/config.php";
 
 
+// 2. URL & Navigasi
 function sigap_base()
 {
     $skrip = str_replace("\\", "/", $_SERVER["SCRIPT_NAME"]);
@@ -48,6 +50,7 @@ function alihkan($alamat)
 }
 
 
+// 3. Input Request (POST & GET)
 function post_teks($kunci, $bawaan = "")
 {
     if (!isset($_POST[$kunci]) || !is_string($_POST[$kunci])) {
@@ -88,6 +91,7 @@ function get_int($kunci, $bawaan = 0)
 }
 
 
+// 4. Utilitas Teks & Escaping
 function e($teks)
 {
     return htmlspecialchars((string) $teks, ENT_QUOTES, "UTF-8");
@@ -125,6 +129,7 @@ function inisial($nama)
 
 
 
+// 5. Flash Message
 function flash($jenis, $pesan)
 {
     if (!isset($_SESSION["flash"])) {
@@ -147,6 +152,7 @@ function ambil_flash()
 }
 
 
+// 6. Status, Prioritas & Label
 function status_daftar()
 {
     return array("baru", "diverifikasi", "dikerjakan", "selesai", "ditolak");
@@ -195,6 +201,7 @@ function status_kelas($status)
 }
 
 
+// 7. Lokasi Laporan
 function lokasi_laporan($laporan)
 {
     $bagian = array();
@@ -216,6 +223,7 @@ function lokasi_laporan($laporan)
 
 
 
+// 8. Tanggal & Waktu
 function bulan_indo($nomor)
 {
     $bulan = array(
@@ -286,6 +294,7 @@ function waktu_lalu($waktu)
 
 
 
+// 9. Keamanan CSRF
 function csrf_token()
 {
     if (!isset($_SESSION["csrf"])) {
@@ -320,6 +329,7 @@ function csrf_periksa($kembali)
 }
 
 
+// 10. Upload Berkas
 function berkas_unggahan($kunci)
 {
     if (isset($_FILES[$kunci]) && is_array($_FILES[$kunci])) {
@@ -384,6 +394,7 @@ function simpan_unggahan($berkas, $awalan, &$galat)
 }
 
 
+// 11. Foto URL
 function foto_url($nama)
 {
     if ($nama === null || $nama === "") {
