@@ -1,9 +1,10 @@
 
-
+// 1. Data Petunjuk
 var daftarPetunjuk = new Array();
 daftarPetunjuk[0] = { id: "judul", teks: "Contoh: Lampu ruang TA-201 mati sebagian" };
 daftarPetunjuk[1] = { id: "nomor_ruang", teks: "Contoh: TA-201, dekat papan informasi" };
 
+// 2. Pratinjau Foto
 function pasangPratinjau() {
     var input = $("#foto");
     var kotak = $("#pratinjau-foto");
@@ -33,6 +34,7 @@ function pasangPratinjau() {
     });
 }
 
+// 3. Batas & Penghitung Input
 function pasangBatasNomorRuang() {
     $("#nomor_ruang").prop("maxLength", 160);
 }
@@ -53,6 +55,7 @@ function pasangPenghitung() {
     });
 }
 
+// 4. Validasi Formulir
 function periksaLaporan() {
     var sah = true;
 
@@ -87,6 +90,7 @@ function periksaLaporan() {
     return sah;
 }
 
+// 5. Peta & Lokasi
 function tampilkanPeta(lat, lng) {
     var kotak = $("#tautan-peta");
     var alamat = "https://www.openstreetmap.org/?mlat=" + lat + "&mlon=" + lng + "#map=19/" + lat + "/" + lng;
@@ -149,6 +153,7 @@ function ambilLokasi() {
     });
 }
 
+// 6. Inisialisasi
 $(document).ready(function () {
     sigapPasangPetunjuk(daftarPetunjuk);
     pasangPratinjau();
