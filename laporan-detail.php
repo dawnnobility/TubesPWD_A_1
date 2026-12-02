@@ -1,13 +1,14 @@
 <?php
 
 
+// 1. Bootstrap & Autentikasi
 require_once __DIR__ . "/auth.php";
 
 wajib_masuk();
 
 $pengguna = pengguna_aktif();
 
-// ------------------------------------------------------- Pemrosesan POST
+// 2. Pemrosesan POST
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $id_aksi = isset($_POST["id"]) ? (int) $_POST["id"] : 0;
     $laporan_aksi = db_one("SELECT * FROM laporan WHERE id = " . $id_aksi . " LIMIT 1");
@@ -25,6 +26,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $prioritas_baru = post_teks("prioritas");
     $waktu = date("Y-m-d H:i:s");
 
+    // 3. Aksi Hapus Tiket
     if ($aksi === "hapus") {
         $pemilik = (int) $laporan_aksi["pelapor_id"] === (int) $pengguna["id"];
 
@@ -45,6 +47,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         alihkan(halaman("laporan"));
     }
 
+    // 4. Aksi Verifikasi & Tolak
     if ($aksi === "verifikasi" || $aksi === "tolak") {
         if ($pengguna["role"] !== "admin") {
             flash("galat", "Tindakan ini hanya dapat dilakukan admin fasilitas.");
@@ -79,6 +82,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         alihkan($alamat_kembali);
     }
 
+    // 5. Aksi Tolak
     if ($aksi === "tolak") {
         if ($laporan_aksi["status"] !== "baru" && $laporan_aksi["status"] !== "diverifikasi") {
             flash("galat", "Hanya tiket baru atau terverifikasi yang dapat ditolak.");
@@ -101,6 +105,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         alihkan($alamat_kembali);
     }
 
+    // 6. Aksi Mulai Kerjakan
     if ($aksi === "mulai") {
         if ($pengguna["role"] !== "teknisi") {
             flash("galat", "Tindakan ini hanya dapat dilakukan teknisi.");
@@ -133,6 +138,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         alihkan($alamat_kembali);
     }
 
+    // 7. Aksi Selesai
     if ($aksi === "selesai") {
         $teknisi_saya = (int) $laporan_aksi["teknisi_id"] === (int) $pengguna["id"];
 
@@ -166,6 +172,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     alihkan($alamat_kembali);
 }
 
+// 8. Ambil Data Tiket
 $id = get_int("id");
 
 $laporan = db_one("SELECT l.*, f.gedung, f.lantai,
@@ -182,6 +189,7 @@ if ($laporan === null) {
     alihkan(halaman("laporan"));
 }
 
+// 9. Hak Akses
 $boleh_lihat = false;
 
 if ($pengguna["role"] === "admin") {
@@ -198,12 +206,14 @@ if (!$boleh_lihat) {
     alihkan(halaman("laporan"));
 }
 
+// 10. Riwayat Tiket
 $riwayat = db_all("SELECT r.*, u.nama, u.role
     FROM riwayat r
     LEFT JOIN pengguna u ON u.id = r.pengguna_id
     WHERE r.laporan_id = " . (int) $laporan["id"] . "
     ORDER BY r.dibuat ASC, r.id ASC");
 
+// 11. Hak & Tombol Aksi
 $pemilik = (int) $laporan["pelapor_id"] === (int) $pengguna["id"];
 $teknisi_saya = (int) $laporan["teknisi_id"] === (int) $pengguna["id"];
 $prioritas_terpilih = in_array($laporan["prioritas"], prioritas_daftar(), true)
@@ -215,11 +225,13 @@ $bisa_klaim = $pengguna["role"] === "teknisi" && $laporan["status"] === "diverif
 $bisa_selesai = $pengguna["role"] === "teknisi" && $teknisi_saya
     && $laporan["status"] === "dikerjakan";
 
+// 12. Konfigurasi Halaman
 $judul_halaman = $laporan["judul"];
 $halaman_ini = "laporan-detail";
 $nav_aktif = "laporan";
 $keterangan_halaman = $laporan["kode"];
 
+// 13. Render Halaman
 require __DIR__ . "/head.php";
 require __DIR__ . "/laporan-detail.xhtml";
 require __DIR__ . "/foot.php";
