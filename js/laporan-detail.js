@@ -1,5 +1,5 @@
 
-
+// 1. Data Petunjuk
 var daftarPetunjuk = new Array();
 daftarPetunjuk[0] = { id: "catatan-verifikasi", teks: "Contoh: kondisi sesuai foto, lanjutkan." };
 daftarPetunjuk[1] = { id: "catatan-tolak", teks: "Contoh: duplikat dari SGP-2026-0008." };
@@ -7,12 +7,14 @@ daftarPetunjuk[2] = { id: "catatan-mulai", teks: "Contoh: tiba di lokasi, memeri
 daftarPetunjuk[3] = { id: "catatan-selesai", teks: "Bahan yang diganti, hasil pengujian, dan saran." };
 
 
+// 2. Batas Catatan
 function pasangBatasCatatan() {
     $.each(daftarPetunjuk, function (indeks, data) {
         $("#" + data.id).prop("maxLength", 255);
     });
 }
 
+// 3. Salin Kode Tiket
 function pasangSalinKode() {
     var tautan = $("#salin-kode");
     var kode;
@@ -55,6 +57,7 @@ function pasangSalinKode() {
     });
 }
 
+// 4. Peta
 function pasangPeta() {
     $("a.buka-peta").click(function () {
         var jendela = window.open($(this).attr("href"), "_blank");
@@ -67,6 +70,7 @@ function pasangPeta() {
     });
 }
 
+// 5. Animasi Tiket
 function pasangAnimasiTiket() {
     var kartu = $(".tiket");
 
@@ -89,6 +93,7 @@ function pasangAnimasiTiket() {
     );
 }
 
+// 6. Toggle Riwayat
 function pasangToggleRiwayat() {
     var tautan = $("#toggle-riwayat");
     var panel = tautan.closest(".panel");
@@ -107,6 +112,7 @@ function pasangToggleRiwayat() {
     });
 }
 
+// 7. Validasi Selesai
 function periksaSelesai() {
     var form = $("#form-selesai");
 
@@ -128,6 +134,7 @@ function periksaSelesai() {
     });
 }
 
+// 8. Inisialisasi
 $(document).ready(function () {
     sigapPasangPetunjuk(daftarPetunjuk);
     pasangBatasCatatan();
